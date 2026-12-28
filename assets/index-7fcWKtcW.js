@@ -71,15 +71,16 @@ Subject: Thermal Stress Test #09
           ${x.length>0?`<div class="badge-row">${x.join("")}</div>`:""}
           <div class="obj-list">${_}</div>
         </div>
-      `}else if(a.drawerTab==="gear"){const x=e.ownedItems.map(y=>_e[y]).filter(y=>y&&y.slot==="weapon"),_=e.ownedItems.map(y=>_e[y]).filter(y=>y&&y.slot==="armor"),c=x.map(y=>{const R=e.equippedWeapon===y.id;return`<button class="gear-btn${R?" equipped":""}" data-equip="${y.id}"><span>${y.name}</span><small>${R?"ON":`${y.dmg}D R${y.range}`}</small></button>`}).join(""),p=_.map(y=>{const R=e.equippedArmor===y.id;return`<button class="gear-btn${R?" equipped":""}" data-equip="${y.id}"><span>${y.name}</span><small>${R?"ON":`+${y.maxHp??0}HP`}</small></button>`}).join("");l=`
+      `}else if(a.drawerTab==="gear"){const x=e.ownedItems.map(y=>_e[y]).filter(y=>y&&y.slot==="weapon"),_=e.ownedItems.map(y=>_e[y]).filter(y=>y&&y.slot==="armor"),c=x.map(y=>{const R=e.equippedWeapon===y.id;return`<button class="gear-btn${R?" equipped":""}" data-equip="${y.id}"><span class="gear-label"><img class="gear-icon" src="./art/icons/${y.id}.webp" alt=""/><span>${y.name}</span></span><small>${R?"ON":`${y.dmg}D R${y.range}`}</small></button>`}).join(""),p=_.map(y=>{const R=e.equippedArmor===y.id;return`<button class="gear-btn${R?" equipped":""}" data-equip="${y.id}"><span class="gear-label"><img class="gear-icon" src="./art/icons/${y.id}.webp" alt=""/><span>${y.name}</span></span><small>${R?"ON":`+${y.maxHp??0}HP`}</small></button>`}).join("");l=`
         <div class="menu-drawer">
           ${b}
           <div class="gear-group">WEAPONS</div>
           ${c}
           <div class="gear-group">ARMOR</div>
           ${p}
-          <button class="btn amber" id="btn-use-stim" ${e.stims<1||o.hp>=o.maxHp?"disabled":""}>
-            Med-Stim (${e.stims}) · +25 HP
+          <button class="btn amber btn-with-icon" id="btn-use-stim" ${e.stims<1||o.hp>=o.maxHp?"disabled":""}>
+            <img class="btn-icon" src="./art/icons/med_stim.webp" alt=""/>
+            <span>Med-Stim (${e.stims}) · +25 HP</span>
           </button>
         </div>
       `}else if(a.drawerTab==="log"){const x=new Set(e.readLogs??[]),_=Rt.filter(y=>x.has(y.id)),c=a.selectedLogId?oo[a.selectedLogId]:null,p=c?`
@@ -179,7 +180,7 @@ Subject: Thermal Stress Test #09
           <div class="dlg-choices">
             ${n.map((c,p)=>`
                 <button class="dlg-choice${c.accent?` ${c.accent}`:""}" data-dlg-idx="${p}" ${c.disabled?"disabled":""}>
-                  <span>${c.label}</span>
+                  <span class="dlg-choice-label">${c.itemId?`<img class="dlg-choice-icon" src="./art/icons/${c.itemId}.webp" alt=""/>`:""}<span>${c.label}</span></span>
                   ${c.meta?`<span class="dlg-meta">${c.meta}</span>`:""}
                 </button>
               `).join("")}
