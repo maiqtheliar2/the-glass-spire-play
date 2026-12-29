@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <link rel="icon" href="data:," />
-    <title>THE GLASS SPIRE — Bunkhouse 3D Prototype</title>
+    <title>THE GLASS SPIRE — West Sump 3D Slice</title>
     <style>
       * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
       html, body {
@@ -38,12 +38,40 @@
         padding: 5px 10px; border-radius: 6px;
         opacity: 0; transform: translateY(-4px);
         transition: opacity 0.2s ease, transform 0.2s ease;
+        max-width: 88vw;
       }
       .toast.show { opacity: 1; transform: translateY(0); }
+      .bottom-stack { display: flex; flex-direction: column; gap: 8px; }
+      .dlg-card {
+        pointer-events: auto;
+        display: none;
+        background: rgba(8, 12, 19, 0.92);
+        border: 1px solid rgba(251, 191, 36, 0.48);
+        border-radius: 8px; padding: 10px;
+        backdrop-filter: blur(8px);
+      }
+      .dlg-card.open { display: block; }
+      .dlg-head { display: flex; gap: 10px; align-items: flex-start; }
+      .dlg-port {
+        width: 52px; height: 52px; flex-shrink: 0; border-radius: 6px;
+        border: 1px solid rgba(148, 163, 184, 0.4); object-fit: cover; background: #0f172a;
+      }
+      .dlg-speaker { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: #fbbf24; }
+      .dlg-line { font-size: 11px; line-height: 1.42; color: #e2e8f0; margin-top: 3px; }
+      .dlg-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+      .dlg-btn {
+        background: rgba(30, 41, 59, 0.9); color: #f8fafc;
+        border: 1px solid rgba(148, 163, 184, 0.4);
+        border-radius: 5px; padding: 6px 10px;
+        font-family: inherit; font-size: 10px; font-weight: 700; letter-spacing: 0.05em;
+        cursor: pointer;
+      }
+      .dlg-btn.amber { border-color: #f59e0b; color: #fde68a; background: rgba(120, 53, 15, 0.45); }
+      .dlg-btn.accent { border-color: #38bdf8; color: #e0f2fe; background: rgba(12, 74, 110, 0.45); }
       .controls {
         pointer-events: auto;
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(5, minmax(0, 1fr));
         gap: 6px;
       }
       .btn {
@@ -51,20 +79,18 @@
         color: #cbd5e1;
         border: 1px solid rgba(148, 163, 184, 0.32);
         border-radius: 6px;
-        padding: 8px 6px;
+        padding: 8px 4px;
         font-family: inherit; font-size: 10px; font-weight: 700;
-        letter-spacing: 0.07em;
+        letter-spacing: 0.05em;
         cursor: pointer;
         backdrop-filter: blur(6px);
         white-space: nowrap;
       }
       .btn:active { transform: scale(0.96); }
       .btn.active { border-color: #fbbf24; color: #fde68a; background: rgba(120, 53, 15, 0.36); }
-      .btn-door.open { border-color: #34d399; color: #a7f3d0; background: rgba(6, 78, 59, 0.4); }
-      .btn-door.closed { border-color: #f59e0b; color: #fde68a; background: rgba(120, 53, 15, 0.4); }
       .fps { font-size: 9px; color: #64748b; text-align: right; }
     </style>
-    <script type="module" crossorigin src="./assets/proto-DasgBBiL.js"></script>
+    <script type="module" crossorigin src="./assets/proto-C2LfGluz.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
   </head>
   <body>
@@ -73,20 +99,31 @@
       <div class="top-stack">
         <div class="top-bar">
           <div class="badge">
-            <div class="badge-title">UNIT 0 · BUNKHOUSE (3D)</div>
-            <div class="badge-sub">HD-2D PROTO · TAP TO WALK · DRAG TO ORBIT</div>
+            <div class="badge-title" id="room-title">UNIT 0 · BUNKHOUSE</div>
+            <div class="badge-sub">TAP FLOOR/DOORS/NPCS · DRAG TO ORBIT</div>
           </div>
           <div class="badge fps" id="fps-readout">-- FPS</div>
         </div>
         <div class="toast" id="toast"></div>
       </div>
-      <div class="controls">
-        <button class="btn btn-door closed" id="btn-door">DOOR: CLOSED</button>
-        <button class="btn active" id="btn-beam">LIGHT: WARM</button>
-        <button class="btn active" id="btn-roof">FIXTURE: ON</button>
-        <button class="btn active" id="btn-cam-iso">ISO</button>
-        <button class="btn" id="btn-cam-low">LOW</button>
-        <button class="btn" id="btn-cam-top">TOP</button>
+      <div class="bottom-stack">
+        <div class="dlg-card" id="dlg-card">
+          <div class="dlg-head">
+            <img class="dlg-port" id="dlg-port" alt="" />
+            <div>
+              <div class="dlg-speaker" id="dlg-speaker"></div>
+              <div class="dlg-line" id="dlg-line"></div>
+            </div>
+          </div>
+          <div class="dlg-actions" id="dlg-actions"></div>
+        </div>
+        <div class="controls">
+          <button class="btn active" id="btn-mood">WARM</button>
+          <button class="btn active" id="btn-roof">LAMP</button>
+          <button class="btn active" id="btn-cam-iso">ISO</button>
+          <button class="btn" id="btn-cam-low">LOW</button>
+          <button class="btn" id="btn-cam-top">TOP</button>
+        </div>
       </div>
     </div>
   </body>
