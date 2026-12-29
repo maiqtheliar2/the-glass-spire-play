@@ -22,11 +22,41 @@
         font-size: 12px; font-weight: 900; letter-spacing: 0.04em;
         text-shadow: 0 2px 4px rgba(0, 0, 0, 0.95);
         white-space: nowrap; pointer-events: none;
-        animation: popRise 0.95s ease-out forwards;
+        animation: popRise 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
       @keyframes popRise {
-        0% { opacity: 1; transform: translate(-50%, -60%) scale(1.08); }
-        100% { opacity: 0; transform: translate(-50%, -220%) scale(0.95); }
+        0% { opacity: 0; transform: translate(-50%, -35%) scale(0.55); }
+        16% { opacity: 1; transform: translate(-50%, -88%) scale(1.24); }
+        34% { opacity: 1; transform: translate(-50%, -115%) scale(1.0); }
+        100% { opacity: 0; transform: translate(-50%, -240%) scale(0.92); }
+      }
+      #fx-flash {
+        position: fixed; inset: 0; pointer-events: none; z-index: 5;
+        opacity: 0;
+      }
+      #fx-flash.hit { animation: fxHit 0.28s ease-out forwards; }
+      #fx-flash.emp { animation: fxEmp 0.36s ease-out forwards; }
+      #fx-flash.heal { animation: fxHeal 0.42s ease-out forwards; }
+      #fx-flash.gold { animation: fxGold 0.52s ease-out forwards; }
+      @keyframes fxHit {
+        0% { opacity: 0.85; box-shadow: inset 0 0 64px rgba(244, 63, 94, 0.72); }
+        100% { opacity: 0; box-shadow: inset 0 0 12px rgba(244, 63, 94, 0); }
+      }
+      @keyframes fxEmp {
+        0% { opacity: 0.9; box-shadow: inset 0 0 76px rgba(56, 189, 248, 0.8); }
+        100% { opacity: 0; box-shadow: inset 0 0 16px rgba(56, 189, 248, 0); }
+      }
+      @keyframes fxHeal {
+        0% { opacity: 0.8; box-shadow: inset 0 0 62px rgba(74, 222, 128, 0.65); }
+        100% { opacity: 0; box-shadow: inset 0 0 12px rgba(74, 222, 128, 0); }
+      }
+      @keyframes fxGold {
+        0% { opacity: 0.92; box-shadow: inset 0 0 80px rgba(251, 191, 36, 0.78); }
+        100% { opacity: 0; box-shadow: inset 0 0 16px rgba(251, 191, 36, 0); }
+      }
+      @keyframes slideUpIn {
+        0% { opacity: 0; transform: translateY(10px) scale(0.985); }
+        100% { opacity: 1; transform: translateY(0) scale(1); }
       }
       .unit-tag {
         position: absolute; transform: translate(-50%, -100%);
@@ -100,7 +130,7 @@
         border: 1px solid rgba(251, 191, 36, 0.52);
         border-radius: 8px; padding: 10px;
       }
-      .dlg-card.open { display: block; }
+      .dlg-card.open { display: block; animation: slideUpIn 0.18s ease-out; }
       .dlg-head { display: flex; gap: 10px; align-items: flex-start; }
       .dlg-port {
         width: 52px; height: 52px; flex-shrink: 0; border-radius: 6px;
@@ -116,7 +146,9 @@
         border-radius: 5px; padding: 7px 10px;
         font-family: inherit; font-size: 10px; font-weight: 700; letter-spacing: 0.04em;
         cursor: pointer;
+        transition: transform 0.08s ease;
       }
+      .dlg-btn:active { transform: scale(0.95); }
       .dlg-btn.amber { border-color: #f59e0b; color: #fde68a; background: rgba(120, 53, 15, 0.55); }
       .dlg-btn.accent { border-color: #38bdf8; color: #e0f2fe; background: rgba(12, 74, 110, 0.55); }
       .dlg-btn.danger { border-color: #f43f5e; color: #fecdd3; background: rgba(136, 19, 55, 0.55); }
@@ -129,7 +161,7 @@
         border-radius: 8px; padding: 8px;
         flex-direction: column; gap: 7px;
       }
-      .combat-panel.open { display: flex; }
+      .combat-panel.open { display: flex; animation: slideUpIn 0.2s ease-out; }
       .combat-head {
         display: flex; justify-content: space-between; align-items: center; gap: 6px;
         font-size: 10px; font-weight: 700; letter-spacing: 0.06em;
@@ -138,8 +170,9 @@
       .ap-pip {
         width: 9px; height: 9px; border-radius: 99px;
         border: 1px solid #fbbf24; background: transparent;
+        transition: transform 0.16s ease, background 0.16s ease;
       }
-      .ap-pip.filled { background: #fbbf24; }
+      .ap-pip.filled { background: #fbbf24; transform: scale(1.08); }
       .preview-chip { font-size: 9px; color: #fde68a; text-align: right; }
       .preview-chip.warn { color: #fda4af; }
       .controls {
@@ -153,13 +186,14 @@
         color: #cbd5e1;
         border: 1px solid rgba(148, 163, 184, 0.34);
         border-radius: 6px;
-        padding: 8px 3px;
+        padding: 9px 3px;
         font-family: inherit; font-size: 10px; font-weight: 700;
         letter-spacing: 0.04em;
         cursor: pointer;
         white-space: nowrap;
+        transition: transform 0.08s ease;
       }
-      .btn:active { transform: scale(0.96); }
+      .btn:active { transform: scale(0.95); }
       .btn.active { border-color: #fbbf24; color: #fde68a; background: rgba(120, 53, 15, 0.4); }
       .btn.cyan.active { border-color: #38bdf8; color: #bae6fd; background: rgba(12, 74, 110, 0.45); }
       .btn.danger { border-color: rgba(244, 63, 94, 0.55); color: #fecdd3; background: rgba(136, 19, 55, 0.36); }
@@ -234,11 +268,12 @@
       }
       .muted-note { font-size: 9px; color: #94a3b8; line-height: 1.4; }
     </style>
-    <script type="module" crossorigin src="./assets/proto-BXx152r2.js"></script>
+    <script type="module" crossorigin src="./assets/proto-ChvaD1YD.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/loreLogs-DaUUS9o4.js">
   </head>
   <body>
     <canvas id="scene-canvas"></canvas>
+    <div id="fx-flash"></div>
     <div id="float-layer"></div>
     <div class="hud">
       <div class="top-stack">
@@ -247,7 +282,7 @@
             <div class="badge-title" id="room-title">UNIT 0 · BUNKHOUSE</div>
             <div class="vitals-row">
               <div class="hp-bar"><div class="hp-fill" id="hp-fill" style="width: 100%"></div></div>
-              <span id="hp-text">60/60</span>
+              <span id="hp-text">50/50</span>
               <span class="money-txt" id="money-text">65¤</span>
               <span class="lvl-txt" id="lvl-text">LV1</span>
             </div>
@@ -288,14 +323,6 @@
             <button class="btn" id="btn-c-stim">STIM</button>
             <button class="btn danger" id="btn-c-end">END</button>
           </div>
-        </div>
-
-        <div class="controls" id="explore-bar">
-          <button class="btn active" id="btn-mood">WARM</button>
-          <button class="btn active" id="btn-roof">LAMP</button>
-          <button class="btn active" id="btn-cam-iso">ISO</button>
-          <button class="btn" id="btn-cam-low">LOW</button>
-          <button class="btn" id="btn-cam-top">TOP</button>
         </div>
       </div>
     </div>
